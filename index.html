@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тёмный дом на окраине</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: url('https://avatars.mds.yandex.net/i?id=286322c9cdc73fa9b854642faeb75e9872d22d89-5008890-images-thumbs&n=13.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Courier New', monospace;
+    color: hsl(0, 23%, 94%);
+    text-shadow: 1px 1px 5px black;
+  }
+  #game-container {
+    background: rgba(0,0,0,0.75);
+    padding: 20px;
+    max-width: 900px;
+    margin: 50px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 20px black;
+  }
+  h1 {
+    text-align: center;
+    color: #ff4444;
+    text-shadow: 2px 2px 8px black;
+  }
+  #story {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  button {
+    background-color: #222;
+    color: #ff6666;
+    border: 2px solid #ff6666;
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #ff6666;
+    color: #222;
+    animation: shake 0.3s;
+  }
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+  }
+  img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px black;
+  }
+  #fear {
+    color: #ff4444;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div id="game-container">
+  <h1>Тёмный дом на окраине</h1>
+  <div id="fear">Страх: 0</div>
+  <div id="story">
+    <img src="https://avatars.mds.yandex.net/i?id=6c2e6c64cdebd351f15d9b9b96a9ca5b11077fc2-5244292-images-thumbs&n=13" alt="Дом">
+    Ты стоишь перед старым заброшенным домом. Ветер свистит, и кажется, что кто-то наблюдает за тобой из темноты.
+  </div>
+  <div id="choices">
+    <button onclick="choose(1)">Войти в дом</button>
+    <button onclick="choose(2)">Обойти дом снаружи</button>
+    <button onclick="choose(3)">Уйти домой</button>
+  </div>
+</div>
+
+<script>
+let fear = 0;
+let hasKey = false;
+const fearDisplay = document.getElementById('fear');
+
+function updateFear(value) {
+  fear += value;
+  fearDisplay.textContent = `Страх: ${fear}`;
+}
+
+function choose(option) {
+  const story = document.getElementById('story');
+  const choices = document.getElementById('choices');
+
+  clearTimeout(window.choiceTimer);
+  window.choiceTimer = setTimeout(() => {
+    story.innerHTML += "<p style='color:red;'>Ты слишком долго колебался, что-то скользнуло рядом...</p>";
+    updateFear(5);
+  }, 15000);
+
+  switch(option) {
+    case 1:
+      updateFear(5);
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=224e248008bcac89c46bb86767cdd1016538c3bd-7455892-images-thumbs&n=13" alt="Дверь">
+        Ты осторожно открываешь скрипучую дверь и заходишь внутрь. В темноте слышится шорох...`;
+      choices.innerHTML = `
+        <button onclick="choose(4)">Идти в гостиную</button>
+        <button onclick="choose(5)">Подняться на чердак</button>
+        <button onclick="choose(6)">Спуститься в подвал</button>
+        <button onclick="choose(9)">Выйти обратно</button>
+      `;
+      break;
+    case 2:
+      updateFear(3);https://i.i
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=a00027d6a00c41dc154039b3522ca5ca70957e0d-5234693-images-thumbs&n=13" alt="Окна">
+        Ты обходишь дом и заглядываешь в разбитые окна. Внутри что-то мерцает...`;
+      choices.innerHTML = `
+        <button onclick="choose(1)">Войти через дверь</button>
+        <button onclick="choose(5)">Попробовать попасть на чердак через окно</button>
+        <button onclick="choose(3)">Уйти домой</button>
+      `;
+      break;
+    case 3:
+      story.innerHTML = `<img src="https://i.pinimg.com/736x/2a/48/33/2a48338f9933bfa7479c372f72611e6e.jpg" alt="Уход">
+        Ты решаешь не рисковать и уходишь домой. Может быть, это и к лучшему...`;
+      choices.innerHTML = `<button onclick="restart()">Начать заново</button>`;
+      break;
+    case 4:
+      updateFear(5);
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=7b03b18af899682b0708d2c38465b62b12dd4cad-3607198-images-thumbs&n=13" alt="Гостиная">
+        Гостиная пуста, но на полу лежит старый дневник с кровавыми пятнами...`;
+      choices.innerHTML = `
+        <button onclick="choose(7)">Прочитать дневник</button>
+        <button onclick="choose(9)">Выйти из дома</button>
+      `;
+      break;
+    case 5:
+      updateFear(7);
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=369550c6d612de1c38be765f430ce22bb4c07e4d-12382358-images-thumbs&n=13" alt="Чердак">
+        Чердак скрипит под твоими ногами. В углу ты видишь старый сундук, но кто-то дышит рядом...`;
+      choices.innerHTML = `
+        <button onclick="choose(8)">Открыть сундук</button>
+        <button onclick="choose(9)">Сбежать вниз</button>
+      `;
+      break;
+    case 6:
+      updateFear(6);
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=112269e03727f10008400e5b0cf5959d2f413607-10680870-images-thumbs&n=13" alt="Подвал">
+        Подвал холодный и влажный. В темноте мерцает что-то металлическое...`;
+      choices.innerHTML = `
+        <button onclick="choose(10)">Осмотреть предмет</button>
+        <button onclick="choose(9)">Подняться обратно</button>
+      `;
+      break;
+    case 7:
+      updateFear(10);
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=7a54af097c1bddb99312ce7d9432fc983041f210-9008017-images-thumbs&n=13" alt="Дневник">
+        Дневник раскрывает страшную тайну дома: здесь исчезали люди. Ты теряешь сознание...`;
+      choices.innerHTML = `<button onclick="restart()">Начать заново</button>`;
+      break;
+    case 8:
+      updateFear(5);
+      hasKey = true;
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=9c322726eb82e81c1e5b0428dd037ea6a017a61474e9b48d-4668036-images-thumbs&n=13" alt="Сундук">
+        Ты открываешь сундук и находишь старинный ключ. Возможно, он откроет тайную комнату...`;
+      choices.innerHTML = `
+        <button onclick="choose(11)">Идти искать тайную комнату</button>
+        <button onclick="choose(9)">Выйти из дома</button>
+      `;
+      break;
+    case 9:
+      updateFear(2);
+      story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=51c35d7dde030b06d62de638f450bc616d29962e-4080717-images-thumbs&n=13" alt="Выход">
+        Ты быстро выбегаешь из дома, сердце бьется бешено...`;
+      choices.innerHTML = `<button onclick="restart()">Начать заново</button>`;
+      break;
+    case 10:
+      updateFear(8);
+      story.innerHTML = `<img src="https://pic.rutubelist.ru/video/67/0a/670a528681d70aefc908ccb5b8801e20.jpg" alt="Металл">
+        Это старый ящик с замком. Ключ нужен, чтобы открыть его...`;
+      choices.innerHTML = `
+        <button onclick="hasKey ? choose(11) : choose(6)">Использовать ключ</button>
+        <button onclick="choose(9)">Вернуться</button>
+      `;
+      break;
+    case 11:
+      if(hasKey) {
+        story.innerHTML = `<img src="https://avatars.mds.yandex.net/i?id=c972a87342673c8593556020e848bc80e53c67bb-13203964-images-thumbs&n=13" alt="Тайная комната">
+          Ты открываешь тайную комнату и находишь сокровище и древний артефакт. Поздравляем, ты выжил и нашел секрет!`;
+      } else {
+        story.innerHTML = `<p>У тебя нет ключа! Попробуй найти его снова.</p>`;
+      }
+      choices.innerHTML = `<button onclick="restart()">Начать заново</button>`;
+      break;
+  }
+}
+
+function restart() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
